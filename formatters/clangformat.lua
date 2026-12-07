@@ -3,7 +3,7 @@
 return {
   label = "Clang Format",
   file_patterns = {
-    "%.h$", "%.c", "%.inl$", "%.cpp$", "%.cc$", "%.C$", "%.cxx$",
+    "%.h$", "%.c$", "%.inl$", "%.cpp$", "%.cc$", "%.C$", "%.cxx$",
     "%.c++$", "%.hh$", "%.H$", "%.hxx$", "%.hpp$", "%.h++$"
   },
   command = {"clang-format", "$ARGS", "$FILENAME"},
