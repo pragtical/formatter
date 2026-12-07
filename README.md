@@ -63,8 +63,9 @@ formatter.config("jsbeautify", {
 })
 ```
 
-4. You can also enable/disable and configure all available formatters from the
-   settings graphical interface on Plugins -> Formatter.
+4. In **Settings → Plugins → Formatter**, use **Format on Save** to format
+   documents automatically. Open **Formatter Settings** and expand a formatter
+   to enable or disable it, set its executable, or edit its arguments.
 
 ## Formatter plugin public API
 

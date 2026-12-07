@@ -7,6 +7,8 @@ local Doc = require "core.doc"
 local DocView = require "core.docview"
 local keymap = require "core.keymap"
 
+local formatter_sections = {}
+
 ---@class config.plugins.formatter
 ---Automatically format documents after each save.
 ---@field format_on_save boolean
@@ -21,6 +23,12 @@ config.plugins.formatter = common.merge({
       path = "format_on_save",
       type = "toggle",
       default = false
+    },
+    {
+      label = "Formatter Settings",
+      description = "Enable individual formatters and configure their executables and arguments.",
+      type = "subconfig",
+      spec = { sections = formatter_sections }
     }
   }
 }, config.plugins.formatter)
@@ -63,36 +71,41 @@ if list then
     fmt_obj.name = formatter_name
     fmt_obj.enabled = formatter_name
     table.insert(formatters, fmt_obj)
-    table.insert(config.plugins.formatter.config_spec, {
-      label = fmt_obj.label .. " Enabled",
-      description = "Enable or disable " .. fmt_obj.label .. ".",
-      path = fmt_obj.name .. ".enabled",
-      type = "toggle",
-      default = true
-    })
     local command_escaped = fmt_obj.command[1]:gsub("%-", "%%-")
-    table.insert(config.plugins.formatter.config_spec, {
-      label = fmt_obj.label .. " Executable",
-      description = "Path to " .. fmt_obj.label .. " executable.",
-      path = fmt_obj.name .. ".path",
-      type = "FILE",
-      default = fmt_obj.command[1],
-      filters = {command_escaped.."$", command_escaped..".exe$"},
-      get_value = config_fix_path,
-      set_value = config_fix_path,
-      on_apply = function(value)
-        fmt_obj.command[1] = value
-      end
-    })
-    table.insert(config.plugins.formatter.config_spec, {
-      label = fmt_obj.label .. " Arguments",
-      description = "Custom command line arguments for "..fmt_obj.label..".",
-      path = fmt_obj.name .. ".args",
-      type = "STRING",
-      default = fmt_obj.args or "",
-      on_apply = function(value)
-        fmt_obj.args = value
-      end
+    table.insert(formatter_sections, {
+      name = fmt_obj.label,
+      options = {
+        {
+          label = "Enabled",
+          description = "Enable or disable " .. fmt_obj.label .. ".",
+          path = fmt_obj.name .. ".enabled",
+          type = "toggle",
+          default = true
+        },
+        {
+          label = "Executable",
+          description = "Path to " .. fmt_obj.label .. " executable.",
+          path = fmt_obj.name .. ".path",
+          type = "file",
+          default = fmt_obj.command[1],
+          filters = {command_escaped.."$", command_escaped..".exe$"},
+          get_value = config_fix_path,
+          set_value = config_fix_path,
+          on_apply = function(value)
+            fmt_obj.command[1] = value
+          end
+        },
+        {
+          label = "Arguments",
+          description = "Custom command line arguments for "..fmt_obj.label..".",
+          path = fmt_obj.name .. ".args",
+          type = "string",
+          default = fmt_obj.args or "",
+          on_apply = function(value)
+            fmt_obj.args = value
+          end
+        }
+      }
     })
   end
 end
