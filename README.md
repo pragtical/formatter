@@ -3,6 +3,7 @@
 ## List of formatters (Keep alphabetical)
 - [autoflake python formatter](https://pypi.org/project/autoflake/)
 - [black python formatter](https://pypi.org/project/black/)
+- [c3fmt](https://github.com/ManuLinares/c3_ls)
 - [clang-format](https://clang.llvm.org/docs/ClangFormat.html)
 - [cljfmt](https://github.com/weavejester/cljfmt)
 - [cmake-format](https://github.com/cheshirekow/cmake_format)
